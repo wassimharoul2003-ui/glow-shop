@@ -1,74 +1,569 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>AutoLux — لوحة التحكم</title>
-    <style>
-      /* Custom loading screen while Decap CMS loads */
-      #cms-loading {
-        position: fixed;
-        inset: 0;
-        background: #0a0a0a;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-        z-index: 99999;
-        font-family: 'Cairo', 'Segoe UI', sans-serif;
-        color: white;
-      }
-      #cms-loading .logo {
-        width: 64px; height: 64px;
-        background: #eab308;
-        border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 32px;
-        box-shadow: 0 0 30px rgba(234,179,8,0.5);
-      }
-      #cms-loading h1 { font-size: 24px; font-weight: 900; margin: 0; }
-      #cms-loading p  { font-size: 14px; color: #888; margin: 0; }
-      #cms-loading .spinner {
-        width: 36px; height: 36px;
-        border: 3px solid #333;
-        border-top-color: #eab308;
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-      }
-      @keyframes spin { to { transform: rotate(360deg); } }
-    </style>
-  </head>
-  <body>
-    <!-- Shown while Decap CMS JavaScript loads -->
-    <div id="cms-loading">
-      <div class="logo">🚗</div>
-      <h1>AutoLux Admin</h1>
-      <p>جاري تحميل لوحة التحكم...</p>
-      <div class="spinner"></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <title>متجر جلو — لوحة التحكم</title>
+  <style>
+    :root {
+      --pink:      #f4a7b9;
+      --pink-dark: #e07a95;
+      --gold:      #c9a96e;
+      --rose:      #fff0f5;
+      --bg:        #fdf6f9;
+      --white:     #ffffff;
+      --gray:      #7a6570;
+      --dark:      #2d1a22;
+      --border:    rgba(244,167,185,0.35);
+      --success:   #27ae60;
+      --danger:    #e74c3c;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--dark); min-height:100vh; direction:rtl; }
+
+    /* HEADER */
+    .hdr {
+      background: linear-gradient(135deg, var(--pink-dark), var(--gold));
+      color:#fff; padding:16px 28px;
+      display:flex; justify-content:space-between; align-items:center;
+      position:sticky; top:0; z-index:100;
+      box-shadow:0 4px 20px rgba(224,122,149,.3);
+    }
+    .hdr-logo { font-size:20px; font-weight:800; }
+    .hdr-actions { display:flex; gap:10px; align-items:center; }
+    .btn-preview {
+      background:rgba(255,255,255,.2); color:#fff;
+      border:1.5px solid rgba(255,255,255,.5);
+      padding:7px 16px; border-radius:50px; font-size:13px; font-weight:600;
+      cursor:pointer; text-decoration:none; transition:.2s;
+    }
+    .btn-preview:hover { background:rgba(255,255,255,.35); }
+
+    /* TABS */
+    .tabs { background:#fff; border-bottom:2px solid var(--border); padding:0 28px; display:flex; }
+    .tab {
+      padding:14px 24px; background:none; border:none;
+      border-bottom:3px solid transparent; font-size:14px; font-weight:700;
+      color:var(--gray); cursor:pointer; margin-bottom:-2px; transition:.2s;
+    }
+    .tab.active { color:var(--pink-dark); border-bottom-color:var(--pink-dark); }
+
+    /* LAYOUT */
+    .body { display:grid; grid-template-columns:300px 1fr; min-height:calc(100vh - 120px); padding-bottom:80px; }
+
+    /* LIST PANEL */
+    .list-panel { background:#fff; border-left:1px solid var(--border); padding:20px 16px; overflow-y:auto; }
+    .panel-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--gray); margin-bottom:14px; }
+    .items { display:flex; flex-direction:column; gap:9px; }
+    .item {
+      background:var(--bg); border:1.5px solid var(--border);
+      border-radius:14px; padding:12px 14px; cursor:pointer;
+      display:flex; align-items:center; gap:12px; transition:.2s;
+    }
+    .item:hover { border-color:var(--pink); }
+    .item.selected { border-color:var(--pink-dark); background:var(--rose); }
+    .item-icon { font-size:26px; min-width:36px; text-align:center; }
+    .item-thumb { width:36px; height:36px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+    .item-info { flex:1; min-width:0; }
+    .item-name { font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .item-sub  { font-size:11px; color:var(--gray); margin-top:2px; }
+    .btn-del {
+      width:30px; height:30px; border:none; border-radius:8px;
+      background:#fde8e8; color:var(--danger); cursor:pointer; font-size:14px;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:.2s;
+    }
+    .btn-del:hover { background:var(--danger); color:#fff; }
+    .btn-add-item {
+      width:100%; padding:11px; margin-top:14px;
+      background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+      color:#fff; border:none; border-radius:12px; font-size:13px; font-weight:800;
+      cursor:pointer; transition:.2s;
+    }
+    .btn-add-item:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(224,122,149,.4); }
+
+    /* EDIT PANEL */
+    .edit-panel { padding:28px 32px; overflow-y:auto; }
+    .placeholder {
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:center; height:100%; color:var(--gray); text-align:center; gap:14px;
+    }
+    .placeholder .ico { font-size:60px; opacity:.4; }
+    .placeholder p { font-size:14px; opacity:.7; }
+    .edit-form { max-width:560px; }
+    .edit-form h2 { font-size:20px; font-weight:800; margin-bottom:24px; padding-bottom:14px; border-bottom:2px solid var(--border); }
+
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .fg { margin-bottom:20px; }
+    .fg.full { grid-column:1/-1; }
+    .fg label { display:block; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.7px; color:var(--gray); margin-bottom:7px; }
+    .fg input, .fg textarea, .fg select {
+      width:100%; padding:11px 14px; border:2px solid var(--border); border-radius:11px;
+      font-size:14px; font-family:inherit; color:var(--dark); background:#fff; transition:.2s;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus {
+      outline:none; border-color:var(--pink-dark); box-shadow:0 0 0 3px rgba(224,122,149,.15);
+    }
+    .fg textarea { resize:vertical; min-height:80px; }
+    .hint { font-size:11px; color:var(--gray); margin-top:4px; }
+
+    /* IMAGE UPLOAD FIELD */
+    .img-upload-area {
+      border:2px dashed var(--border); border-radius:14px;
+      padding:20px; text-align:center; cursor:pointer;
+      transition:.2s; position:relative; overflow:hidden;
+      background:#fffbfd;
+    }
+    .img-upload-area:hover { border-color:var(--pink-dark); background:var(--rose); }
+    .img-upload-area.has-img { padding:0; border-style:solid; border-color:var(--pink); }
+    .img-upload-area input[type="file"] {
+      position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;
+      border:none; padding:0;
+    }
+    .img-upload-area .upload-placeholder { pointer-events:none; }
+    .img-upload-area .upload-placeholder .up-icon { font-size:32px; margin-bottom:6px; }
+    .img-upload-area .upload-placeholder p { font-size:13px; font-weight:600; color:var(--pink-dark); }
+    .img-upload-area .upload-placeholder span { font-size:11px; color:var(--gray); }
+    .img-preview {
+      width:100%; max-height:200px; object-fit:cover;
+      border-radius:12px; display:none; pointer-events:none;
+    }
+    .img-preview.visible { display:block; }
+    .img-change-btn {
+      position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+      background:rgba(0,0,0,.6); color:#fff; border:none; border-radius:50px;
+      padding:5px 14px; font-size:12px; font-weight:700; cursor:pointer;
+      display:none; white-space:nowrap;
+    }
+    .img-upload-area.has-img .img-change-btn { display:block; }
+    .img-upload-area.has-img .upload-placeholder { display:none; }
+
+    /* PACK ITEMS */
+    .pack-items-list { display:flex; flex-direction:column; gap:7px; }
+    .pack-item-row { display:flex; gap:7px; align-items:center; }
+    .pack-item-row input { flex:1; }
+    .btn-rm-item {
+      width:32px; height:32px; border:none; border-radius:8px;
+      background:#fde8e8; color:var(--danger); cursor:pointer; font-size:16px; font-weight:700; flex-shrink:0;
+    }
+    .btn-rm-item:hover { background:var(--danger); color:#fff; }
+    .btn-add-pi {
+      background:none; border:2px dashed var(--border); border-radius:10px;
+      padding:8px; width:100%; color:var(--gray); font-size:12px; font-weight:700;
+      cursor:pointer; margin-top:4px; transition:.2s;
+    }
+    .btn-add-pi:hover { border-color:var(--pink); color:var(--pink-dark); }
+
+    /* TOGGLE */
+    .toggle-wrap { display:flex; align-items:center; gap:10px; margin-top:8px; }
+    .toggle {
+      width:46px; height:24px; background:#ddd; border-radius:50px;
+      position:relative; cursor:pointer; border:none; transition:.3s; flex-shrink:0;
+    }
+    .toggle.on { background:var(--success); }
+    .toggle::after {
+      content:''; position:absolute; width:18px; height:18px;
+      background:#fff; border-radius:50%; top:3px; left:3px; transition:.3s;
+    }
+    .toggle.on::after { left:25px; }
+
+    /* FORM ACTIONS */
+    .form-actions { display:flex; gap:10px; margin-top:28px; padding-top:20px; border-top:2px solid var(--border); }
+    .btn-save {
+      flex:1; padding:13px; background:linear-gradient(135deg,var(--pink-dark),var(--gold));
+      color:#fff; border:none; border-radius:13px; font-size:15px; font-weight:800;
+      cursor:pointer; transition:.2s;
+    }
+    .btn-save:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(224,122,149,.4); }
+    .btn-cancel {
+      padding:13px 20px; background:var(--bg); color:var(--gray);
+      border:2px solid var(--border); border-radius:13px; font-size:14px;
+      font-weight:700; cursor:pointer; transition:.2s;
+    }
+    .btn-cancel:hover { border-color:var(--gray); color:var(--dark); }
+
+    /* PUBLISH BAR */
+    .pub-bar {
+      position:fixed; bottom:0; left:0; right:0; background:#fff;
+      border-top:2px solid var(--border); padding:14px 28px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px; z-index:50;
+      box-shadow:0 -4px 20px rgba(0,0,0,.06);
+    }
+    .pub-info { font-size:12px; color:var(--gray); }
+    .pub-info b { color:var(--pink-dark); }
+    .pub-btns { display:flex; gap:10px; }
+    .btn-publish {
+      padding:11px 24px; background:linear-gradient(135deg,var(--success),#2ecc71);
+      color:#fff; border:none; border-radius:50px; font-size:13px; font-weight:800;
+      cursor:pointer; transition:.2s;
+    }
+    .btn-publish:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(39,174,96,.4); }
+    .btn-export {
+      padding:11px 18px; background:var(--bg); color:var(--gray);
+      border:2px solid var(--border); border-radius:50px; font-size:12px;
+      font-weight:700; cursor:pointer; transition:.2s;
+    }
+    .btn-export:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* TOAST */
+    .toast {
+      position:fixed; top:76px; left:20px;
+      background:var(--dark); color:#fff; padding:12px 20px;
+      border-radius:12px; font-size:13px; font-weight:700;
+      box-shadow:0 8px 30px rgba(0,0,0,.2); z-index:999;
+      transform:translateX(-120%); transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .toast.show { transform:translateX(0); }
+    .toast.ok  { background:var(--success); }
+    .toast.err { background:var(--danger); }
+
+    @media(max-width:720px){
+      .body { grid-template-columns:1fr; }
+      .list-panel { border-left:none; border-bottom:1px solid var(--border); }
+      .edit-panel { padding:20px 16px; }
+      .row2 { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">🌸 متجر جلو — لوحة التحكم</div>
+  <div class="hdr-actions">
+    <a href="../glow-shop.html" target="_blank" class="btn-preview">👁 عرض الموقع</a>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" id="tab-products" onclick="switchTab('products')">💄 المنتجات</button>
+  <button class="tab"        id="tab-packs"    onclick="switchTab('packs')">🎁 الباقات</button>
+</div>
+
+<!-- BODY -->
+<div class="body">
+  <div class="list-panel">
+    <div class="panel-title" id="panel-title">المنتجات</div>
+    <div class="items" id="item-list"></div>
+    <button class="btn-add-item" id="btn-add" onclick="addNew()">+ إضافة منتج</button>
+  </div>
+  <div class="edit-panel" id="edit-panel">
+    <div class="placeholder" id="placeholder">
+      <div class="ico">✏️</div>
+      <p>اختر عنصراً من القائمة<br/>لتعديله</p>
     </div>
+    <div class="edit-form" id="edit-form" style="display:none"></div>
+  </div>
+</div>
 
-    <!-- Decap CMS — loaded from CDN, no installation needed -->
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<!-- PUBLISH BAR -->
+<div class="pub-bar">
+  <div class="pub-info">عدّل المنتجات ثم اضغط <b>نشر</b> لتحديث الموقع فوراً</div>
+  <div class="pub-btns">
+    <button class="btn-export" onclick="exportJSON()">⬇ تصدير JSON</button>
+    <button class="btn-publish" onclick="publish()">✅ نشر التغييرات</button>
+  </div>
+</div>
 
-    <script>
-      // Hide loading screen once CMS is mounted
-      if (window.CMS) {
-        CMS.registerEventListener({
-          name: 'preMounted',
-          handler: () => {
-            const el = document.getElementById('cms-loading');
-            if (el) el.style.display = 'none';
-          }
-        });
-      } else {
-        // Fallback: hide after 3s if CMS event doesn't fire
-        setTimeout(() => {
-          const el = document.getElementById('cms-loading');
-          if (el) el.style.display = 'none';
-        }, 3000);
-      }
-    </script>
-  </body>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const KEY = 'glowshop_data';
+const DEF = {
+  products:[
+    {id:'1',name:'Makeup & Maquillage', icon:'💄',tag:'⭐ Bestseller',price:'',description:'Rouge à lèvres, fond de teint, mascara et toute la collection makeup tendance',image:'',waMessage:'Bonjour, je veux commander du Makeup'},
+    {id:'2',name:'Parfums & Soins',      icon:'🧴',tag:'🌹 Premium',   price:'',description:'Parfums envoûtants et produits de soins pour une peau lumineuse au quotidien',   image:'',waMessage:'Bonjour, je veux commander un Parfum'},
+    {id:'3',name:'Packs Cadeaux',        icon:'🎁',tag:'🎁 Cadeau',    price:'',description:"Des coffrets cadeaux magnifiques à petit prix — parfaits pour toutes les occasions",image:'',waMessage:'Bonjour, je veux un Pack Cadeau'},
+    {id:'4',name:'Accessoires & Bijoux', icon:'💍',tag:'💅 Nouveau',   price:'',description:'Colliers, bracelets et accessoires pour compléter votre look avec élégance',     image:'',waMessage:'Bonjour, je veux voir les Accessoires'}
+  ],
+  packs:[
+    {id:'1',name:'Pack Essentiel',icon:'🌸',price:'149 DH',popular:false,items:['Rouge à lèvres x2','Mascara','Mini parfum','Emballage cadeau offert']},
+    {id:'2',name:'Pack Glamour',  icon:'💎',price:'299 DH',popular:true, items:['Palette maquillage complète','Parfum 50ml','Soin visage','Collier tendance','Emballage luxe offert']},
+    {id:'3',name:'Pack Luxe',     icon:'👑',price:'499 DH',popular:false,items:['Collection makeup complète','Parfum 100ml','Crème hydratante premium','Bijou exclusif','Livraison express offerte']}
+  ],
+  waNumber:'212691222368'
+};
+
+function load(){ try{ const r=localStorage.getItem(KEY); return r?JSON.parse(r):JSON.parse(JSON.stringify(DEF)); }catch(e){ return JSON.parse(JSON.stringify(DEF)); } }
+function save(d){ localStorage.setItem(KEY,JSON.stringify(d)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+
+// ── STATE ─────────────────────────────────────────────────────────
+let tab='products', sel=null, data=load();
+
+// ── TABS ─────────────────────────────────────────────────────────
+function switchTab(t){
+  tab=t; sel=null;
+  document.getElementById('tab-products').classList.toggle('active',t==='products');
+  document.getElementById('tab-packs').classList.toggle('active',t==='packs');
+  document.getElementById('panel-title').textContent = t==='products'?'المنتجات':'الباقات';
+  document.getElementById('btn-add').textContent = t==='products'?'+ إضافة منتج':'+ إضافة باقة';
+  renderList(); showPH();
+  updateTabLabels();
+}
+function updateTabLabels(){
+  document.getElementById('tab-products').textContent=`💄 المنتجات (${data.products.length})`;
+  document.getElementById('tab-packs').textContent=`🎁 الباقات (${data.packs.length})`;
+}
+
+// ── LIST ─────────────────────────────────────────────────────────
+function renderList(){
+  const list=document.getElementById('item-list');
+  const items=tab==='products'?data.products:data.packs;
+  if(!items.length){ list.innerHTML='<p style="text-align:center;color:var(--gray);padding:20px;font-size:12px;">لا توجد عناصر</p>'; return; }
+  list.innerHTML=items.map((it,i)=>{
+    const imgEl = it.image
+      ? `<img src="${it.image}" class="item-thumb" alt=""/>`
+      : `<span class="item-icon">${it.icon||'🎁'}</span>`;
+    const sub = it.price||it.tag||'';
+    return `<div class="item${sel===i?' selected':''}" onclick="selectItem(${i})">
+      ${imgEl}
+      <div class="item-info">
+        <div class="item-name">${it.name||'(بدون اسم)'}</div>
+        ${sub?`<div class="item-sub">${sub}</div>`:''}
+      </div>
+      <button class="btn-del" onclick="delItem(event,${i})" title="حذف">🗑</button>
+    </div>`;
+  }).join('');
+}
+
+// ── SELECT ────────────────────────────────────────────────────────
+function selectItem(i){
+  sel=i; renderList();
+  tab==='products'?renderProductForm(data.products[i],i):renderPackForm(data.packs[i],i);
+}
+function showPH(){
+  document.getElementById('placeholder').style.display='flex';
+  document.getElementById('edit-form').style.display='none';
+}
+
+// ── IMAGE UPLOAD HELPER ───────────────────────────────────────────
+function makeImageField(fieldId, currentSrc){
+  const hasSrc = currentSrc && currentSrc.trim();
+  return `
+  <div class="img-upload-area ${hasSrc?'has-img':''}" id="img-area-${fieldId}" onclick="triggerFile('${fieldId}')">
+    <input type="file" accept="image/*" id="img-file-${fieldId}"
+           onchange="handleImgUpload('${fieldId}')" onclick="event.stopPropagation()"/>
+    <div class="upload-placeholder">
+      <div class="up-icon">📸</div>
+      <p>اضغط هنا لرفع صورة</p>
+      <span>JPG · PNG · WebP — حتى 5MB</span>
+    </div>
+    <img id="img-preview-${fieldId}" class="img-preview ${hasSrc?'visible':''}"
+         src="${hasSrc?currentSrc:''}" alt="معاينة الصورة"/>
+    <button class="img-change-btn" onclick="triggerFile('${fieldId}');event.stopPropagation()">🔄 تغيير الصورة</button>
+  </div>
+  <input type="hidden" id="img-val-${fieldId}" value="${hasSrc?escA(currentSrc):''}"/>`;
+}
+
+function triggerFile(id){
+  document.getElementById('img-file-'+id)?.click();
+}
+
+function handleImgUpload(id){
+  const file = document.getElementById('img-file-'+id)?.files?.[0];
+  if(!file) return;
+  if(file.size > 5*1024*1024){ toast('الصورة كبيرة جداً — الحد الأقصى 5MB','err'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const src = e.target.result;
+    const area = document.getElementById('img-area-'+id);
+    const preview = document.getElementById('img-preview-'+id);
+    const hidden = document.getElementById('img-val-'+id);
+    if(preview){ preview.src=src; preview.classList.add('visible'); }
+    if(hidden) hidden.value=src;
+    if(area) area.classList.add('has-img');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── PRODUCT FORM ──────────────────────────────────────────────────
+function renderProductForm(it,i){
+  document.getElementById('placeholder').style.display='none';
+  const form=document.getElementById('edit-form');
+  form.style.display='block';
+  form.innerHTML=`
+    <h2>✏️ تعديل المنتج</h2>
+    <div class="row2">
+      <div class="fg">
+        <label>اسم المنتج *</label>
+        <input id="f-name" value="${esc(it.name)}" placeholder="Ex: Makeup & Maquillage"/>
+      </div>
+      <div class="fg">
+        <label>السعر</label>
+        <input id="f-price" value="${esc(it.price)}" placeholder="Ex: 199 DH"/>
+      </div>
+    </div>
+    <div class="fg full">
+      <label>الوصف *</label>
+      <textarea id="f-desc" rows="3" placeholder="وصف قصير للمنتج...">${esc(it.description)}</textarea>
+    </div>
+    <div class="fg full">
+      <label>صورة المنتج</label>
+      ${makeImageField('prod', it.image||'')}
+      <div class="hint">ارفع الصورة مباشرة من جهازك — تُحفظ تلقائياً</div>
+    </div>
+    <div class="row2">
+      <div class="fg">
+        <label>الأيقونة (Emoji)</label>
+        <input id="f-icon" value="${esc(it.icon)}" placeholder="💄"/>
+        <div class="hint">تُستخدم إذا لم تكن هناك صورة</div>
+      </div>
+      <div class="fg">
+        <label>الشارة (Tag)</label>
+        <input id="f-tag" value="${esc(it.tag)}" placeholder="⭐ Bestseller"/>
+      </div>
+    </div>
+    <div class="fg full">
+      <label>رسالة الواتساب</label>
+      <input id="f-wa" value="${esc(it.waMessage)}" placeholder="Bonjour, je veux commander..."/>
+      <div class="hint">تُرسل تلقائياً عند الضغط على Commander</div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="showPH();sel=null;renderList();">إلغاء</button>
+      <button class="btn-save" onclick="saveProduct(${i})">💾 حفظ</button>
+    </div>`;
+}
+
+function saveProduct(i){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){ toast('اسم المنتج مطلوب!','err'); return; }
+  data.products[i]={
+    ...data.products[i],
+    name,
+    price:      document.getElementById('f-price').value.trim(),
+    description:document.getElementById('f-desc').value.trim(),
+    image:      document.getElementById('img-val-prod').value,
+    icon:       document.getElementById('f-icon').value.trim()||'💄',
+    tag:        document.getElementById('f-tag').value.trim(),
+    waMessage:  document.getElementById('f-wa').value.trim()
+  };
+  save(data); renderList(); updateTabLabels(); toast('✅ تم حفظ المنتج!','ok');
+}
+
+// ── PACK FORM ─────────────────────────────────────────────────────
+function renderPackForm(it,i){
+  document.getElementById('placeholder').style.display='none';
+  const form=document.getElementById('edit-form');
+  form.style.display='block';
+  const itemsHtml=(it.items||[]).map((v,j)=>`
+    <div class="pack-item-row" id="pi-row-${j}">
+      <input type="text" value="${esc(v)}" id="pi-${j}" placeholder="Ex: Rouge à lèvres x2"/>
+      <button class="btn-rm-item" onclick="this.closest('.pack-item-row').remove()">✕</button>
+    </div>`).join('');
+  form.innerHTML=`
+    <h2>✏️ تعديل الباقة</h2>
+    <div class="row2">
+      <div class="fg">
+        <label>اسم الباقة *</label>
+        <input id="f-name" value="${esc(it.name)}" placeholder="Ex: Pack Essentiel"/>
+      </div>
+      <div class="fg">
+        <label>السعر *</label>
+        <input id="f-price" value="${esc(it.price)}" placeholder="Ex: 299 DH"/>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fg">
+        <label>الأيقونة (Emoji)</label>
+        <input id="f-icon" value="${esc(it.icon)}" placeholder="🎁"/>
+      </div>
+      <div class="fg">
+        <label>الأكثر طلباً</label>
+        <div class="toggle-wrap">
+          <button class="toggle ${it.popular?'on':''}" id="f-pop" onclick="this.classList.toggle('on')"></button>
+          <span style="font-size:13px;">إظهار شارة ⭐</span>
+        </div>
+      </div>
+    </div>
+    <div class="fg full">
+      <label>محتوى الباقة</label>
+      <div class="pack-items-list" id="pi-list">${itemsHtml}</div>
+      <button class="btn-add-pi" onclick="addPI()">+ إضافة عنصر</button>
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="showPH();sel=null;renderList();">إلغاء</button>
+      <button class="btn-save" onclick="savePack(${i})">💾 حفظ</button>
+    </div>`;
+}
+
+function addPI(){
+  const list=document.getElementById('pi-list');
+  const j=list.children.length;
+  const d=document.createElement('div');
+  d.className='pack-item-row'; d.id=`pi-row-${j}`;
+  d.innerHTML=`<input type="text" placeholder="Ex: Mascara" id="pi-${j}"/>
+    <button class="btn-rm-item" onclick="this.closest('.pack-item-row').remove()">✕</button>`;
+  list.appendChild(d); d.querySelector('input').focus();
+}
+
+function savePack(i){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){ toast('اسم الباقة مطلوب!','err'); return; }
+  const items=[];
+  document.querySelectorAll('#pi-list input').forEach(inp=>{ if(inp.value.trim()) items.push(inp.value.trim()); });
+  data.packs[i]={
+    ...data.packs[i],
+    name,
+    price:  document.getElementById('f-price').value.trim(),
+    icon:   document.getElementById('f-icon').value.trim()||'🎁',
+    popular:document.getElementById('f-pop').classList.contains('on'),
+    items
+  };
+  save(data); renderList(); updateTabLabels(); toast('✅ تم حفظ الباقة!','ok');
+}
+
+// ── ADD / DELETE ──────────────────────────────────────────────────
+function addNew(){
+  if(tab==='products'){
+    data.products.push({id:uid(),name:'',icon:'💄',tag:'',price:'',description:'',image:'',waMessage:''});
+    save(data); renderList(); updateTabLabels(); selectItem(data.products.length-1);
+  } else {
+    data.packs.push({id:uid(),name:'',icon:'🎁',price:'',popular:false,items:[]});
+    save(data); renderList(); updateTabLabels(); selectItem(data.packs.length-1);
+  }
+}
+
+function delItem(e,i){
+  e.stopPropagation();
+  const label=tab==='products'?data.products[i].name:data.packs[i].name;
+  if(!confirm(`حذف "${label||'هذا العنصر'}"؟`)) return;
+  if(tab==='products') data.products.splice(i,1); else data.packs.splice(i,1);
+  if(sel===i){ sel=null; showPH(); } else if(sel>i) sel--;
+  save(data); renderList(); updateTabLabels(); toast('🗑 تم الحذف','ok');
+}
+
+// ── PUBLISH ───────────────────────────────────────────────────────
+function publish(){
+  save(data); toast('🚀 تم النشر! حدّث glow-shop.html لترى التغييرات','ok');
+  setTimeout(()=>{ if(confirm('هل تريد فتح الموقع للمعاينة؟')) window.open('../glow-shop.html','_blank'); },700);
+}
+
+// ── EXPORT JSON ──────────────────────────────────────────────────
+function exportJSON(){
+  // Export without base64 images (replaced with empty string for JSON file)
+  const exportData = JSON.parse(JSON.stringify(data));
+  exportData.products.forEach(p=>{ if(p.image&&p.image.startsWith('data:')) p.image=''; });
+  const blob=new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='products.json'; a.click();
+  toast('⬇ تم تصدير products.json','ok');
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className=`toast ${type} show`;
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escA(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+// ── INIT ─────────────────────────────────────────────────────────
+renderList();
+updateTabLabels();
+</script>
+</body>
 </html>
