@@ -1,5 +1,8 @@
 # ================================================================
-#  Decap CMS — AutoLux وكالة كراء السيارات
+#  Decap CMS — مشاريع متعددة
+#  ① AutoLux    وكالة كراء السيارات
+#  ② Glow Shop  متجر التجميل
+#
 #  Backend: Netlify Git Gateway (يعمل مع Netlify Identity)
 #  الخطوات: netlify.com → Site → Identity → Enable
 #            ثم Identity → Services → Enable Git Gateway
@@ -11,9 +14,9 @@ backend:
 
 locale: ar
 
-# مجلد رفع الصور داخل المستودع
-media_folder: "images/uploads"
-public_folder: "/images/uploads"
+# ── مجلد رفع الصور (مشترك بين جميع المشاريع) ─────────────────────
+media_folder: "assets/images"
+public_folder: "/assets/images"
 
 # ================================================================
 #  COLLECTIONS
@@ -172,3 +175,108 @@ collections:
             widget: "string"
             default: "متاح 24/7"
             required: false
+
+  # ── 3. Glow Shop — متجر التجميل ──────────────────────────────
+  - name: "glowshop"
+    label: "💄 Glow Shop — المنتجات"
+
+    # صور Glow Shop تُحفظ في نفس مجلد الصور العام
+    media_folder: "assets/images"
+    public_folder: "/assets/images"
+
+    files:
+
+      - label: "المنتجات والباقات"
+        name: "products"
+        file: "products.json"
+        fields:
+
+          # ── قائمة المنتجات ─────────────────────────────────────
+          - label: "المنتجات (Produits)"
+            name: "products"
+            widget: "list"
+            label_singular: "منتج"
+            summary: "{{fields.icon}} {{fields.name}}{{fields.price}}"
+            fields:
+
+              - label: "اسم المنتج *"
+                name: "name"
+                widget: "string"
+                hint: "Ex: Makeup & Maquillage"
+
+              - {label: "صورة المنتج", name: "image", widget: "image", required: false}
+
+              - label: "السعر"
+                name: "price"
+                widget: "string"
+                required: false
+                hint: "Ex: 199 DH — اتركه فارغاً إذا لم يكن هناك سعر"
+
+              - label: "الوصف *"
+                name: "description"
+                widget: "text"
+                hint: "وصف قصير للمنتج — جملة أو جملتان"
+
+              - label: "الأيقونة (Emoji)"
+                name: "icon"
+                widget: "string"
+                default: "💄"
+                hint: "انسخ والصق إيموجي واحد — يُستخدم إذا لم تكن هناك صورة"
+
+              - label: "الشارة (Tag)"
+                name: "tag"
+                widget: "string"
+                required: false
+                hint: "Ex: ⭐ Bestseller — اتركه فارغاً إذا لم يكن هناك شارة"
+
+              - label: "رسالة الواتساب"
+                name: "waMessage"
+                widget: "string"
+                required: false
+                hint: "النص المُرسل تلقائياً عند الضغط على Commander"
+
+          # ── قائمة الباقات (Packs) ──────────────────────────────
+          - label: "الباقات (Packs Cadeaux)"
+            name: "packs"
+            widget: "list"
+            label_singular: "باقة"
+            summary: "{{fields.icon}} {{fields.name}} — {{fields.price}}"
+            fields:
+
+              - label: "اسم الباقة *"
+                name: "name"
+                widget: "string"
+                hint: "Ex: Pack Essentiel"
+
+              - label: "السعر *"
+                name: "price"
+                widget: "string"
+                hint: "Ex: 149 DH"
+
+              - label: "الأيقونة (Emoji)"
+                name: "icon"
+                widget: "string"
+                default: "🎁"
+
+              - label: "الأكثر طلباً (Badge ⭐)"
+                name: "popular"
+                widget: "boolean"
+                default: false
+                hint: "فعّل لإظهار شارة 'الأكثر طلباً'"
+
+              - label: "محتوى الباقة"
+                name: "items"
+                widget: "list"
+                label_singular: "عنصر"
+                field:
+                  label: "عنصر"
+                  name: "item"
+                  widget: "string"
+                  hint: "Ex: Rouge à lèvres x2"
+
+          # ── رقم الواتساب ────────────────────────────────────────
+          - label: "رقم الواتساب (Glow Shop)"
+            name: "waNumber"
+            widget: "string"
+            hint: "الرقم بالتنسيق الدولي بدون + — Ex: 212691222368"
+            pattern: ["^[0-9]{10,15}$", "أرقام فقط"]
