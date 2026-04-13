@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وكالة كراء السيارات - احجز سيارتك الآن</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Cairo', sans-serif; }
+
+    html { scroll-behavior: smooth; }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+    }
+
+    .yellow-glow {
+      box-shadow: 0 0 30px rgba(234, 179, 8, 0.3);
+    }
+
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(234, 179, 8, 0.2);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 999;
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      50%       { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #eab308, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .feature-icon {
+      background: linear-gradient(135deg, #eab308, #fde047);
+    }
+
+    .section-divider {
+      background: linear-gradient(90deg, transparent, #eab308, transparent);
+      height: 1px;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { yellow: '#eab308', dark: '#0a0a0a', card: '#111111' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+  <!-- ===== HEADER ===== -->
+  <header class="fixed top-0 w-full z-50 nav-blur bg-black/80 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center yellow-glow">
+          <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-black text-lg leading-none text-white">AutoLux</p>
+          <p class="text-yellow-400 text-xs font-semibold">وكالة كراء السيارات</p>
+        </div>
+      </div>
+
+      <!-- CTA Button — رقم الهاتف يأتي من contact.json -->
+      <a id="header-tel" href="tel:+212600000000"
+         class="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-black font-bold px-4 py-2 rounded-full transition-all duration-300 text-sm yellow-glow">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        اتصل بنا
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+
+    <!-- Background decoration -->
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-20 right-10 w-96 h-96 bg-yellow-400 rounded-full filter blur-3xl"></div>
+      <div class="absolute bottom-20 left-10 w-64 h-64 bg-yellow-400 rounded-full filter blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-12 items-center relative z-10">
+
+      <!-- Text -->
+      <div class="text-center md:text-right order-2 md:order-1">
+        <span class="inline-block bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-sm font-semibold px-4 py-1 rounded-full mb-6">
+          خدمة 24/7 — في خدمتك دائماً
+        </span>
+        <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6">
+          احجز <span class="text-gradient">سيارتك</span><br/>في ثوانٍ
+        </h1>
+        <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+          أفضل أسطول من السيارات الفاخرة بأثمنة مناسبة.<br/>
+          استلام من المطار وتوصيل لأي مكان تريده.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-end">
+          <a id="hero-wa-btn" href="https://wa.me/212600000000?text=السلام عليكم، أريد حجز سيارة"
+             target="_blank"
+             class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 text-lg"
+             style="box-shadow: 0 0 20px rgba(34,197,94,0.4)">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            احجز عبر الواتساب
+          </a>
+          <a href="#fleet"
+             class="flex items-center justify-center gap-2 border border-yellow-400/50 text-yellow-400 hover:bg-yellow-400 hover:text-black font-bold px-8 py-4 rounded-full transition-all duration-300 text-lg">
+            شاهد السيارات
+          </a>
+        </div>
+      </div>
+
+      <!-- Car Image -->
+      <div class="order-1 md:order-2 relative">
+        <div class="relative">
+          <div class="absolute inset-0 bg-yellow-400/10 rounded-3xl filter blur-2xl transform scale-110"></div>
+          <img
+            id="hero-image"
+            src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=80"
+            alt="سيارة فاخرة"
+            class="relative z-10 w-full rounded-3xl object-cover"
+            style="aspect-ratio:16/10; object-position: center;"
+          />
+          <!-- Badge -->
+          <div class="absolute bottom-4 right-4 z-20 bg-black/80 backdrop-blur border border-yellow-400/30 rounded-2xl px-4 py-3">
+            <p class="text-yellow-400 font-black text-2xl">500+</p>
+            <p class="text-gray-300 text-xs">عميل راضٍ</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll arrow -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES STRIP ===== -->
+  <section class="bg-yellow-400 py-6">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-black text-center">
+        <div class="flex items-center justify-center gap-3 font-bold text-lg">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5zm-1 7h2v2h-2zm0-4h2v3h-2z"/></svg>
+          تأمين شامل
+        </div>
+        <div class="flex items-center justify-center gap-3 font-bold text-lg">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          استلام من المطار
+        </div>
+        <div class="flex items-center justify-center gap-3 font-bold text-lg">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          أثمنة مناسبة
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLEET GALLERY ===== -->
+  <section id="fleet" class="py-20 bg-black">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="text-center mb-14">
+        <span class="text-yellow-400 font-semibold text-sm uppercase tracking-widest">أسطولنا</span>
+        <h2 class="text-3xl md:text-5xl font-black mt-2 mb-4">اختر <span class="text-gradient">سيارتك</span></h2>
+        <div class="section-divider w-24 mx-auto"></div>
+      </div>
+
+      <!-- Fleet cards — rendered dynamically from _data/cars.json -->
+      <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Skeleton loader shown while fetching -->
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl overflow-hidden animate-pulse">
+          <div class="w-full h-52 bg-zinc-800"></div>
+          <div class="p-5 space-y-3">
+            <div class="h-6 bg-zinc-800 rounded w-2/3"></div>
+            <div class="h-4 bg-zinc-800 rounded w-1/2"></div>
+            <div class="h-10 bg-zinc-800 rounded-2xl w-full mt-4"></div>
+          </div>
+        </div>
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl overflow-hidden animate-pulse">
+          <div class="w-full h-52 bg-zinc-800"></div>
+          <div class="p-5 space-y-3">
+            <div class="h-6 bg-zinc-800 rounded w-2/3"></div>
+            <div class="h-4 bg-zinc-800 rounded w-1/2"></div>
+            <div class="h-10 bg-zinc-800 rounded-2xl w-full mt-4"></div>
+          </div>
+        </div>
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl overflow-hidden animate-pulse">
+          <div class="w-full h-52 bg-zinc-800"></div>
+          <div class="p-5 space-y-3">
+            <div class="h-6 bg-zinc-800 rounded w-2/3"></div>
+            <div class="h-4 bg-zinc-800 rounded w-1/2"></div>
+            <div class="h-10 bg-zinc-800 rounded-2xl w-full mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="py-20 bg-zinc-950">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="text-center mb-14">
+        <span class="text-yellow-400 font-semibold text-sm uppercase tracking-widest">لماذا نحن؟</span>
+        <h2 class="text-3xl md:text-5xl font-black mt-2 mb-4">مزايا <span class="text-gradient">خدمتنا</span></h2>
+        <div class="section-divider w-24 mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Feature 1 -->
+        <div class="text-center p-8 bg-zinc-900 rounded-3xl border border-white/5 card-hover">
+          <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5zm-1 7h2v2h-2zm0-4h2v3h-2z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-black mb-3">تأمين شامل</h3>
+          <p class="text-gray-400 leading-relaxed">جميع سياراتنا مؤمنة بشكل كامل لضمان راحتك وسلامتك في أي وقت وأي مكان.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="text-center p-8 bg-zinc-900 rounded-3xl border border-white/5 card-hover">
+          <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-black mb-3">استلام من المطار</h3>
+          <p class="text-gray-400 leading-relaxed">نستقبلك في المطار مباشرة ونوصلك إلى وجهتك بكل راحة واحترافية.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="text-center p-8 bg-zinc-900 rounded-3xl border border-white/5 card-hover">
+          <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-black mb-3">أثمنة مناسبة</h3>
+          <p class="text-gray-400 leading-relaxed">أفضل الأسعار في السوق مع جودة خدمة لا مثيل لها. لا رسوم خفية ولا مفاجآت.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="py-20 bg-yellow-400">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-black text-black mb-4">جاهز للانطلاق؟</h2>
+      <p class="text-black/70 text-lg mb-8">تواصل معنا الآن وستجد سيارتك في أقل من ساعة</p>
+      <a id="cta-wa-btn" href="https://wa.me/212600000000?text=السلام عليكم، أريد حجز سيارة"
+         target="_blank"
+         class="inline-flex items-center gap-3 bg-black hover:bg-zinc-800 text-white font-black px-10 py-5 rounded-full transition-all duration-300 text-xl"
+         style="box-shadow: 0 10px 30px rgba(0,0,0,0.4)">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        ابدأ الحجز الآن
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION (dynamic from _data/contact.json) ===== -->
+  <section id="contact" class="py-20 bg-zinc-950">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-14">
+        <span class="text-yellow-400 font-semibold text-sm uppercase tracking-widest">تواصل معنا</span>
+        <h2 class="text-3xl md:text-5xl font-black mt-2 mb-4">اتصل <span class="text-gradient">بنا</span></h2>
+        <div class="section-divider w-24 mx-auto"></div>
+      </div>
+      <div id="contact-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Populated by JS from _data/contact.json -->
+        <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 animate-pulse h-32"></div>
+        <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 animate-pulse h-32"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-black border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center">
+          <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+          </svg>
+        </div>
+        <span class="font-black text-xl">AutoLux</span>
+      </div>
+      <p class="text-gray-500 text-sm">جميع الحقوق محفوظة © 2026 AutoLux — وكالة كراء السيارات</p>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+  <a id="float-wa-btn" href="https://wa.me/212600000000?text=السلام عليكم، أريد حجز سيارة"
+     target="_blank"
+     class="whatsapp-float w-16 h-16 bg-green-500 hover:bg-green-400 rounded-full flex items-center justify-center transition-all duration-300">
+    <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+
+<script>
+// ================================================================
+//  AutoLux — Dynamic Data Loader
+//  Fetches /_data/cars.json and /_data/contact.json
+//  Updates all dynamic elements on the page
+// ================================================================
+
+const WA_SVG = `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
+
+const TRANSMISSION_SVG = `<svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>`;
+const SEATS_SVG       = `<svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`;
+
+// Badge color map
+const BADGE_CLASSES = {
+  yellow: 'bg-yellow-400 text-black',
+  green:  'bg-green-500 text-white',
+  red:    'bg-red-500 text-white',
+  gray:   'bg-gray-600 text-white'
+};
+
+// Status config
+const STATUS_CONFIG = {
+  available:   { label: 'متوفر',       btnClass: 'bg-green-500 hover:bg-green-400 text-white',  disabled: false },
+  booked:      { label: 'محجوز',       btnClass: 'bg-red-700 cursor-not-allowed opacity-75 text-white', disabled: true },
+  maintenance: { label: 'في الصيانة',  btnClass: 'bg-gray-600 cursor-not-allowed opacity-75 text-white', disabled: true },
+  hidden:      null  // hidden — skip rendering
+};
+
+// ── Render Fleet Grid ────────────────────────────────────────────
+function renderCars(carsData, waNumber) {
+  const grid = document.getElementById('fleet-grid');
+  if (!grid) return;
+
+  const visibleCars = (carsData.cars || []).filter(c => c.status !== 'hidden');
+
+  if (!visibleCars.length) {
+    grid.innerHTML = '<p class="text-center text-gray-500 col-span-3 py-12">لا توجد سيارات متاحة حالياً.</p>';
+    return;
+  }
+
+  grid.innerHTML = visibleCars.map(car => {
+    const badgeClass  = BADGE_CLASSES[car.badge_color] || BADGE_CLASSES.yellow;
+    const statusConf  = STATUS_CONFIG[car.status] || STATUS_CONFIG.available;
+    const bookingMsg  = car.booking_message || `أريد حجز ${car.name}`;
+    const wa          = waNumber || '212600000000';
+    const waHref      = `https://wa.me/${wa}?text=${encodeURIComponent(bookingMsg)}`;
+
+    const btnHtml = statusConf.disabled
+      ? `<button disabled class="block w-full text-center ${statusConf.btnClass} font-bold py-3 rounded-2xl text-base">${statusConf.label}</button>`
+      : `<a href="${waHref}" target="_blank" class="flex items-center justify-center gap-2 w-full text-center ${statusConf.btnClass} font-bold py-3 rounded-2xl transition-all duration-300 text-base">${WA_SVG} احجز عبر الواتساب</a>`;
+
+    // Gallery thumbnails (show up to 4 extra images)
+    const galleryHtml = (car.gallery && car.gallery.length)
+      ? `<div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+          ${car.gallery.slice(0, 4).map(g => `<img src="${g.url || g}" alt="${car.name}" class="w-16 h-12 object-cover rounded-lg flex-shrink-0 border border-white/10 cursor-pointer hover:border-yellow-400 transition-all" onclick="openImg('${g.url || g}')" />`).join('')}
+         </div>`
+      : '';
+
+    return `<div class="card-hover bg-zinc-900 border border-white/5 rounded-3xl overflow-hidden">
+      <div class="relative">
+        <img src="${car.image}" alt="${car.name}" class="w-full h-52 object-cover" loading="lazy"
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22%3E%3Crect fill=%22%23222%22 width=%22400%22 height=%22200%22/%3E%3Ctext fill=%22%23666%22 font-size=%2240%22 x=%22170%22 y=%22115%22%3E🚗%3C/text%3E%3C/svg%3E'"/>
+        <span class="absolute top-3 right-3 ${badgeClass} text-xs font-bold px-3 py-1 rounded-full">${car.badge}</span>
+        ${car.status === 'booked' ? '<span class="absolute top-3 left-3 bg-red-700 text-white text-xs font-bold px-3 py-1 rounded-full">محجوز</span>' : ''}
+        ${car.status === 'maintenance' ? '<span class="absolute top-3 left-3 bg-gray-700 text-white text-xs font-bold px-3 py-1 rounded-full">صيانة</span>' : ''}
+      </div>
+      <div class="p-5">
+        <h3 class="text-xl font-black mb-1">${car.name}</h3>
+        <div class="flex items-center gap-4 text-sm text-gray-400 mb-4">
+          <span class="flex items-center gap-1">${TRANSMISSION_SVG} ${car.transmission}</span>
+          <span class="flex items-center gap-1">${SEATS_SVG} ${car.capacity}</span>
+        </div>
+        <div class="mb-4">
+          <span class="text-3xl font-black text-yellow-400">${car.price_per_day}</span>
+          <span class="text-gray-400 text-sm"> درهم/يوم</span>
+        </div>
+        ${galleryHtml}
+        <div class="mt-4">${btnHtml}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── Render Contact Section ───────────────────────────────────────
+function renderContact(contact) {
+  const grid = document.getElementById('contact-grid');
+  if (!grid) return;
+
+  const items = [];
+
+  if (contact.phone || contact.whatsapp) {
+    const num = contact.phone || `+${contact.whatsapp}`;
+    items.push(`
+      <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-yellow-400/10 border border-yellow-400/30 rounded-2xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm mb-1">الهاتف</p>
+          <a href="tel:${num}" class="text-white font-black text-lg hover:text-yellow-400 transition-colors">${num}</a>
+        </div>
+      </div>`);
+  }
+
+  if (contact.whatsapp) {
+    const waMsg = encodeURIComponent('السلام عليكم، أريد الاستفسار');
+    items.push(`
+      <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-green-500/10 border border-green-500/30 rounded-2xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm mb-1">واتساب</p>
+          <a href="https://wa.me/${contact.whatsapp}?text=${waMsg}" target="_blank" class="text-white font-black text-lg hover:text-green-400 transition-colors">+${contact.whatsapp}</a>
+        </div>
+      </div>`);
+  }
+
+  if (contact.address) {
+    items.push(`
+      <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-yellow-400/10 border border-yellow-400/30 rounded-2xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm mb-1">العنوان</p>
+          <p class="text-white font-bold">${contact.address}</p>
+        </div>
+      </div>`);
+  }
+
+  if (contact.working_hours) {
+    items.push(`
+      <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 flex items-center gap-4">
+        <div class="w-14 h-14 bg-yellow-400/10 border border-yellow-400/30 rounded-2xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        </div>
+        <div>
+          <p class="text-gray-400 text-sm mb-1">ساعات العمل</p>
+          <p class="text-white font-bold">${contact.working_hours}</p>
+        </div>
+      </div>`);
+  }
+
+  // Social media links
+  const socialLinks = [];
+  if (contact.facebook)  socialLinks.push(`<a href="${contact.facebook}" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-blue-400 transition-colors font-semibold"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>`);
+  if (contact.instagram) socialLinks.push(`<a href="${contact.instagram}" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-pink-400 transition-colors font-semibold"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>`);
+
+  if (socialLinks.length) {
+    items.push(`
+      <div class="bg-zinc-900 rounded-3xl p-6 border border-white/5 sm:col-span-2">
+        <p class="text-gray-400 text-sm mb-4">تابعنا على السوشيال ميديا</p>
+        <div class="flex flex-wrap gap-6">${socialLinks.join('')}</div>
+      </div>`);
+  }
+
+  grid.innerHTML = items.join('') || '<p class="text-gray-500 text-center col-span-2">لا توجد بيانات تواصل حتى الآن.</p>';
+}
+
+// ── Image Lightbox ───────────────────────────────────────────────
+function openImg(src) {
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+  ov.innerHTML = `<img src="${src}" style="max-width:90vw;max-height:90vh;border-radius:16px;object-fit:contain;" /><button style="position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.15);border:none;color:white;font-size:28px;width:44px;height:44px;border-radius:50%;cursor:pointer;line-height:1;">×</button>`;
+  ov.onclick = () => document.body.removeChild(ov);
+  document.body.appendChild(ov);
+}
+
+// ── Update Global WhatsApp Links ─────────────────────────────────
+function updateGlobalLinks(waNumber) {
+  const defaultMsg = 'السلام عليكم، أريد حجز سيارة';
+  const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(defaultMsg)}`;
+  ['hero-wa-btn', 'cta-wa-btn', 'float-wa-btn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = href;
+  });
+}
+
+// ── Main Loader ──────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const [carsRes, contactRes] = await Promise.all([
+      fetch('/_data/cars.json?v=' + Date.now()),
+      fetch('/_data/contact.json?v=' + Date.now())
+    ]);
+
+    const carsData    = carsRes.ok    ? await carsRes.json()    : null;
+    const contactData = contactRes.ok ? await contactRes.json() : null;
+
+    const waNumber = (contactData && contactData.whatsapp) || '212600000000';
+
+    if (carsData) {
+      // Update hero image from CMS
+      const heroImg = document.getElementById('hero-image');
+      if (heroImg && carsData.hero_image) heroImg.src = carsData.hero_image;
+
+      renderCars(carsData, waNumber);
+    }
+
+    if (contactData) {
+      updateGlobalLinks(waNumber);
+      renderContact(contactData);
+
+      // Update phone link in header
+      const telEl = document.getElementById('header-tel');
+      if (telEl && contactData.phone) telEl.href = `tel:${contactData.phone}`;
+    }
+
+  } catch (err) {
+    // Fetch failed (local file:// access) — show fallback message
+    const grid = document.getElementById('fleet-grid');
+    if (grid) grid.innerHTML = '<p class="text-center text-gray-500 col-span-3 py-12 text-sm">⚠️ يُرجى فتح الموقع عبر خادم أو Netlify لتحميل بيانات السيارات.</p>';
+  }
+}
+
+// Run on page load
+loadData();
+</script>
+
+</body>
+</html>

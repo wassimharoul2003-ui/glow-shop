@@ -1,0 +1,174 @@
+# ================================================================
+#  Decap CMS — AutoLux وكالة كراء السيارات
+#  Backend: Netlify Git Gateway (يعمل مع Netlify Identity)
+#  الخطوات: netlify.com → Site → Identity → Enable
+#            ثم Identity → Services → Enable Git Gateway
+# ================================================================
+
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ar
+
+# مجلد رفع الصور داخل المستودع
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# ================================================================
+#  COLLECTIONS
+# ================================================================
+collections:
+
+  # ── 1. السيارات والأسعار ─────────────────────────────────────
+  - name: "cars_settings"
+    label: "🚗 السيارات والأسعار"
+    files:
+
+      - label: "قائمة السيارات"
+        name: "cars"
+        file: "_data/cars.json"
+        fields:
+
+          - label: "اسم الوكالة"
+            name: "agency_name"
+            widget: "string"
+            default: "AutoLux"
+
+          - label: "الصورة الرئيسية للموقع"
+            name: "hero_image"
+            widget: "image"
+            hint: "الصورة الكبيرة التي تظهر في أعلى الصفحة الرئيسية"
+
+          - label: "السيارات"
+            name: "cars"
+            widget: "list"
+            label_singular: "سيارة"
+            summary: "{{fields.name}} — {{fields.price_per_day}} درهم/يوم | {{fields.status}}"
+            fields:
+
+              - label: "اسم السيارة *"
+                name: "name"
+                widget: "string"
+                hint: "مثال: BMW Série 3"
+
+              - label: "الثمن باليوم (درهم) *"
+                name: "price_per_day"
+                widget: "number"
+                value_type: "int"
+                min: 50
+                max: 9999
+                hint: "أدخل الرقم فقط — سيُعرض تلقائياً درهم/يوم"
+
+              - label: "حالة السيارة *"
+                name: "status"
+                widget: "select"
+                options:
+                  - { label: "✅ متوفرة — يمكن حجزها", value: "available" }
+                  - { label: "🔴 محجوزة — غير متاحة حالياً", value: "booked" }
+                  - { label: "🔧 في الصيانة — مؤقتاً", value: "maintenance" }
+                  - { label: "👁 مخفية — لا تظهر في الموقع", value: "hidden" }
+                default: "available"
+
+              - label: "الصورة الرئيسية للسيارة *"
+                name: "image"
+                widget: "image"
+                hint: "ارفع الصورة الرئيسية التي تظهر على البطاقة (800×500 مثالي)"
+
+              - label: "معرض الصور الإضافية"
+                name: "gallery"
+                widget: "list"
+                label_singular: "صورة"
+                summary: "صورة {{index}}"
+                hint: "أضف صوراً إضافية للسيارة (اختياري — حتى 5 صور)"
+                max: 5
+                min: 0
+                field:
+                  label: "صورة"
+                  name: "url"
+                  widget: "image"
+
+              - label: "نوع ناقل الحركة"
+                name: "transmission"
+                widget: "select"
+                options:
+                  - { label: "⚙️ أوتوماتيك", value: "أوتوماتيك" }
+                  - { label: "🔧 مانيال", value: "مانيال" }
+
+              - label: "عدد المقاعد"
+                name: "capacity"
+                widget: "string"
+                default: "5 أشخاص"
+                hint: "مثال: 5 أشخاص | 7 أشخاص"
+
+              - label: "نص الشارة (Badge)"
+                name: "badge"
+                widget: "string"
+                default: "متوفر"
+                hint: "النص الذي يظهر فوق صورة السيارة"
+
+              - label: "لون الشارة"
+                name: "badge_color"
+                widget: "select"
+                options:
+                  - { label: "🟡 أصفر — متوفر", value: "yellow" }
+                  - { label: "🟢 أخضر — الأكثر طلباً", value: "green" }
+                  - { label: "🔴 أحمر — VIP", value: "red" }
+                  - { label: "⚫ رمادي — غير متوفر", value: "gray" }
+
+              - label: "رسالة الواتساب عند الحجز"
+                name: "booking_message"
+                widget: "string"
+                hint: "الرسالة التي ترسل تلقائياً للعميل عند الضغط على 'احجز'"
+                default: "أريد حجز هذه السيارة"
+
+  # ── 2. معلومات التواصل والسوشيال ────────────────────────────
+  - name: "contact_settings"
+    label: "📞 التواصل والسوشيال ميديا"
+    files:
+
+      - label: "بيانات التواصل"
+        name: "contact"
+        file: "_data/contact.json"
+        fields:
+
+          - label: "رقم الواتساب *"
+            name: "whatsapp"
+            widget: "string"
+            hint: "الرقم بالتنسيق الدولي بدون + مثال: 212600000000"
+            pattern: ["^[0-9]{10,15}$", "أرقام فقط بدون + أو 00"]
+
+          - label: "رقم الهاتف (للاتصال)"
+            name: "phone"
+            widget: "string"
+            hint: "مثال: +212600000000"
+            required: false
+
+          - label: "العنوان"
+            name: "address"
+            widget: "string"
+            hint: "عنوان الوكالة كما سيظهر في الموقع"
+            required: false
+
+          - label: "البريد الإلكتروني"
+            name: "email"
+            widget: "string"
+            required: false
+
+          - label: "رابط صفحة Facebook"
+            name: "facebook"
+            widget: "string"
+            hint: "مثال: https://facebook.com/autolux"
+            required: false
+
+          - label: "رابط صفحة Instagram"
+            name: "instagram"
+            widget: "string"
+            hint: "مثال: https://instagram.com/autolux"
+            required: false
+
+          - label: "ساعات العمل"
+            name: "working_hours"
+            widget: "string"
+            default: "متاح 24/7"
+            required: false

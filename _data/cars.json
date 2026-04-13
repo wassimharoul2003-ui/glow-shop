@@ -1,0 +1,78 @@
+{
+  "agency_name": "AutoLux",
+  "hero_image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=80",
+  "cars": [
+    {
+      "name": "BMW Série 3",
+      "price_per_day": 450,
+      "status": "available",
+      "transmission": "أوتوماتيك",
+      "capacity": "5 أشخاص",
+      "image": "https://images.unsplash.com/photo-1617469767054-7e9c3f8e8e4c?w=500&q=80",
+      "gallery": [],
+      "badge": "متوفر",
+      "badge_color": "yellow",
+      "booking_message": "أريد حجز BMW Série 3"
+    },
+    {
+      "name": "Mercedes C-Class",
+      "price_per_day": 600,
+      "status": "available",
+      "transmission": "أوتوماتيك",
+      "capacity": "5 أشخاص",
+      "image": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=500&q=80",
+      "gallery": [],
+      "badge": "الأكثر طلباً",
+      "badge_color": "green",
+      "booking_message": "أريد حجز Mercedes C-Class"
+    },
+    {
+      "name": "Renault Clio",
+      "price_per_day": 200,
+      "status": "available",
+      "transmission": "مانيال",
+      "capacity": "5 أشخاص",
+      "image": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=500&q=80",
+      "gallery": [],
+      "badge": "متوفر",
+      "badge_color": "yellow",
+      "booking_message": "أريد حجز Renault Clio"
+    },
+    {
+      "name": "Audi A4",
+      "price_per_day": 520,
+      "status": "available",
+      "transmission": "أوتوماتيك",
+      "capacity": "5 أشخاص",
+      "image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&q=80",
+      "gallery": [],
+      "badge": "متوفر",
+      "badge_color": "yellow",
+      "booking_message": "أريد حجز Audi A4"
+    },
+    {
+      "name": "Dacia Logan",
+      "price_per_day": 180,
+      "status": "available",
+      "transmission": "مانيال",
+      "capacity": "5 أشخاص",
+      "image": "https://images.unsplash.com/photo-1627454822466-0b8cff35c833?w=500&q=80",
+      "gallery": [],
+      "badge": "متوفر",
+      "badge_color": "yellow",
+      "booking_message": "أريد حجز Dacia Logan"
+    },
+    {
+      "name": "Toyota Land Cruiser",
+      "price_per_day": 900,
+      "status": "available",
+      "transmission": "أوتوماتيك",
+      "capacity": "7 أشخاص",
+      "image": "https://images.unsplash.com/photo-1571127236794-81c0bbfe1ce3?w=500&q=80",
+      "gallery": [],
+      "badge": "VIP",
+      "badge_color": "red",
+      "booking_message": "أريد حجز Toyota Land Cruiser"
+    }
+  ]
+}
